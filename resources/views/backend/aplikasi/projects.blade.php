@@ -1,30 +1,96 @@
-@extends('layouts.frontend')
+@extends('layouts.backend')
 
-@section('title', 'Projects | Daftar Aplikasi Mobile - Hodam Muhtarom')
+@section('title', 'Projects | Daftar Aplikasi Mobile')
+@section('page_title', 'PROJECTS')
+@section('breadcrumb', 'Projects')
+
+@push('styles')
+<style>
+    .btn-purple {
+        background-color: #5b46f6;
+        border-color: #5b46f6;
+        color: #fff;
+        border-radius: 0.5rem;
+        padding: 0.55rem 1.25rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+    .btn-purple:hover {
+        background-color: #4834d4;
+        border-color: #4834d4;
+        color: #fff;
+    }
+    .app-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background: #fff;
+    }
+    .app-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 30px -12px rgba(91, 70, 246, 0.16);
+    }
+    .app-cover {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 0.75rem;
+        border: 1px solid #e2e8f0;
+    }
+    .app-icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 0.875rem;
+        object-fit: cover;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+    }
+    .carousel-control-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #5b46f6;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(91, 70, 246, 0.3);
+    }
+    .carousel-indicators [data-bs-target] {
+        background-color: #5b46f6;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+</style>
+@endpush
 
 @section('content')
-<section class="py-5">
-    <div class="container">
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
                 <span class="badge bg-primary-subtle text-primary mb-2">Projects &amp; Katalog</span>
-                <h3 class="fw-bold mb-1">Daftar Aplikasi Mobile</h3>
+                <h5 class="fw-bold mb-1">Daftar Aplikasi Mobile</h5>
                 <p class="text-muted small mb-0">Geser slide untuk melihat seluruh project aplikasi mobile</p>
             </div>
-            @if ($aplikasi->count() > 3)
-                <div class="d-flex gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <a href="{{ route('aplikasi.index') }}" class="btn btn-skote-gray btn-sm px-3">
+                    <i class="bi bi-table me-1"></i> Kelola Data
+                </a>
+                @if ($aplikasi->count() > 3)
                     <button class="btn p-0 border-0" type="button" data-bs-target="#projectsCarousel" data-bs-slide="prev" title="Slide Sebelumnya">
                         <span class="carousel-control-circle"><i class="bi bi-chevron-left"></i></span>
                     </button>
                     <button class="btn p-0 border-0" type="button" data-bs-target="#projectsCarousel" data-bs-slide="next" title="Slide Berikutnya">
                         <span class="carousel-control-circle"><i class="bi bi-chevron-right"></i></span>
                     </button>
-                </div>
-            @endif
+                @endif
+            </div>
         </div>
 
         <!-- Search & Filter -->
-        <div class="card filter-card border shadow-sm rounded-4 mb-4">
+        <div class="card border shadow-sm rounded-4 mb-4">
             <div class="card-body p-3">
                 <form action="{{ route('projects') }}" method="GET" class="row g-2 align-items-center">
                     <div class="col-md-6">
@@ -57,7 +123,7 @@
         </div>
 
         @if ($aplikasi->isEmpty())
-            <div class="text-center py-5 section-card rounded-4 border">
+            <div class="text-center py-5 rounded-4 border">
                 <i class="bi bi-inbox fs-1 text-muted"></i>
                 <h5 class="mt-3 fw-bold">Data Aplikasi Tidak Ditemukan</h5>
                 <a href="{{ route('projects') }}" class="btn btn-outline-primary btn-sm mt-2">Reset Pencarian</a>
@@ -144,7 +210,7 @@
             </div>
         @endif
     </div>
-</section>
+</div>
 
 <!-- Detail Modal -->
 <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">

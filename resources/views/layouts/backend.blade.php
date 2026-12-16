@@ -152,7 +152,8 @@
                 </a>
                 <div class="collapse show sub-menu" id="siUnpamMenu">
                     <a class="nav-link" href="{{ route('home') }}" target="_blank">Home</a>
-                    <a class="nav-link {{ request()->routeIs('aplikasi.index') ? 'active fw-medium' : '' }}" href="{{ route('aplikasi.index') }}">Data Aplikasi Mobile</a>
+                    <a class="nav-link {{ request()->routeIs('aplikasi.index') ? 'active fw-medium' : '' }}" href="{{ route('aplikasi.index') }}">Kelola Data Aplikasi</a>
+                    <a class="nav-link {{ request()->routeIs('projects') ? 'active fw-medium' : '' }}" href="{{ route('projects') }}">Projects</a>
                     <a class="nav-link {{ request()->routeIs('aplikasi.create') ? 'active fw-medium' : '' }}" href="{{ route('aplikasi.create') }}">Tambah Data</a>
                     <a class="nav-link" href="{{ route('aplikasi.export-pdf') }}">Export PDF</a>
                 </div>
@@ -250,7 +251,8 @@
         <div class="offcanvas-body p-0">
             <nav class="nav flex-column p-2">
                 <a class="nav-link text-white" href="{{ route('home') }}">Home</a>
-                <a class="nav-link text-white" href="{{ route('aplikasi.index') }}">Data Aplikasi Mobile</a>
+                <a class="nav-link text-white" href="{{ route('aplikasi.index') }}">Kelola Data Aplikasi</a>
+                <a class="nav-link text-white" href="{{ route('projects') }}">Projects</a>
                 <a class="nav-link text-white" href="{{ route('aplikasi.create') }}">Tambah Data</a>
                 <a class="nav-link text-white" href="{{ route('aplikasi.export-pdf') }}">Export PDF</a>
             </nav>

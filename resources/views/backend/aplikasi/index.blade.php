@@ -17,7 +17,10 @@
 
         <div class="mb-3">
             <div class="btn-group btn-group-sm" role="group">
-                <a href="{{ route('aplikasi.export-pdf') }}" class="btn btn-skote-gray px-3">
+                <a href="{{ route('projects') }}" class="btn btn-skote-gray px-3">
+                    Projects
+                </a>
+                <a href="{{ route('aplikasi.export-pdf') }}" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">
                     PDF
                 </a>
                 <a href="{{ route('home') }}" target="_blank" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">

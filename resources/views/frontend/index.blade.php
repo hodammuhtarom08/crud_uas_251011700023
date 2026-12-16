@@ -20,18 +20,15 @@
                     Katalog Project &amp; Data Aplikasi Mobile ({{ $stats['total_aplikasi'] }} aplikasi terdaftar dari {{ $stats['total_developer'] }} developer).
                 </p>
                 <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
-                    <a href="{{ route('projects') }}" class="btn btn-purple">
-                        View Detail <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
-                    @auth
-                        <a href="{{ route('aplikasi.index') }}" class="btn btn-outline-secondary px-3">
-                            Kelola Data
+                    @guest
+                        <a href="{{ route('login') }}" class="btn btn-purple px-4">
+                            Login Admin <i class="bi bi-box-arrow-in-right ms-1"></i>
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-outline-secondary px-3">
-                            Login Admin
+                        <a href="{{ route('aplikasi.index') }}" class="btn btn-purple px-4">
+                            Dashboard <i class="bi bi-speedometer2 ms-1"></i>
                         </a>
-                    @endauth
+                    @endguest
                 </div>
             </div>
         </div>

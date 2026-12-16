@@ -40,9 +40,15 @@
                     <span class="badge bg-light text-dark border px-3 py-2">jQuery &amp; DataTables</span>
                     <span class="badge bg-light text-dark border px-3 py-2">DomPDF</span>
                 </div>
-                <a href="{{ route('projects') }}" class="btn btn-purple">
-                    Lihat Projects <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                @auth
+                    <a href="{{ route('projects') }}" class="btn btn-purple">
+                        Lihat Projects <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                @else
+                    <a href="{{ route('contact') }}" class="btn btn-purple">
+                        Hubungi Saya <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                @endauth
             </div>
         </div>
     </div>

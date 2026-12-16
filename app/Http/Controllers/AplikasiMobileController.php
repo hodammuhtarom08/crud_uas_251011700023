@@ -27,9 +27,9 @@ class AplikasiMobileController extends Controller
     }
 
     /**
-     * Halaman Projects (Daftar Aplikasi Mobile) publik tanpa login.
+     * Halaman Projects (Daftar Aplikasi Mobile) pada dashboard setelah login.
      */
-    public function publicProjects(Request $request): View
+    public function projects(Request $request): View
     {
         $query = AplikasiMobile::query()->latest();
 
@@ -54,7 +54,7 @@ class AplikasiMobileController extends Controller
             ->orderBy('kategori')
             ->pluck('kategori');
 
-        return view('frontend.projects', compact('aplikasi', 'kategoris'));
+        return view('backend.aplikasi.projects', compact('aplikasi', 'kategoris'));
     }
 
     /**
