@@ -20,6 +20,9 @@
                 <a href="{{ route('projects') }}" class="btn btn-skote-gray px-3">
                     Projects
                 </a>
+                <a href="{{ route('admin.users.index') }}" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">
+                    Kelola Admin
+                </a>
                 <a href="{{ route('aplikasi.export-pdf') }}" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">
                     PDF
                 </a>
