@@ -21,7 +21,7 @@
                     Projects
                 </a>
                 <a href="{{ route('admin.users.index') }}" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">
-                    Kelola Admin
+                    Kelola User
                 </a>
                 <a href="{{ route('aplikasi.export-pdf') }}" class="btn btn-skote-gray px-3 border-start border-light border-opacity-25">
                     PDF

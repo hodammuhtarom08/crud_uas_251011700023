@@ -20,6 +20,7 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/projects', [AplikasiMobileController::class, 'projects'])->name('projects');
     Route::get('/users', [AdminController::class, 'index'])->name('admin.users.index');
     Route::post('/users', [AdminController::class, 'store'])->name('admin.users.store');
+    Route::put('/users/{user}', [AdminController::class, 'update'])->name('admin.users.update');
     Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('admin.users.destroy');
     Route::get('/aplikasi/export-pdf', [AplikasiMobileController::class, 'exportPdf'])->name('aplikasi.export-pdf');
     Route::resource('aplikasi', AplikasiMobileController::class)->except(['show']);

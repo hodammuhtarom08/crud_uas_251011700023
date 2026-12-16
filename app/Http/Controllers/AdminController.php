@@ -7,12 +7,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminController extends Controller
 {
     /**
-     * Tampilkan daftar admin dan form tambah admin pada dashboard.
+     * Tampilkan daftar user/admin dan form tambah user pada dashboard.
      */
     public function index(): View
     {
@@ -22,7 +23,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Simpan akun admin baru.
+     * Simpan akun user baru.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -52,11 +53,49 @@ class AdminController extends Controller
         ]);
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Admin baru "' . $validated['username'] . '" berhasil ditambahkan.');
+            ->with('success', 'User baru "' . $validated['username'] . '" berhasil ditambahkan.');
     }
 
     /**
-     * Hapus akun admin selain akun yang sedang login.
+     * Perbarui data akun user.
+     */
+    public function update(Request $request, User $user): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => ['nullable', 'string', 'min:6', 'confirmed'],
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'username.required' => 'Username wajib diisi.',
+            'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, dan underscore.',
+            'username.unique' => 'Username sudah digunakan.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar.',
+            'password.min' => 'Password minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        $data = [
+            'name' => $validated['name'],
+            'username' => $validated['username'],
+            'email' => $validated['email'],
+        ];
+
+        if (!empty($validated['password'])) {
+            $data['password'] = Hash::make($validated['password']);
+        }
+
+        $user->update($data);
+
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Data user "' . $user->username . '" berhasil diperbarui.');
+    }
+
+    /**
+     * Hapus akun user selain akun yang sedang login.
      */
     public function destroy(User $user): RedirectResponse
     {
@@ -69,6 +108,6 @@ class AdminController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Admin "' . $username . '" berhasil dihapus.');
+            ->with('success', 'User "' . $username . '" berhasil dihapus.');
     }
 }

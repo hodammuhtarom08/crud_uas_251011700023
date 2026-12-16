@@ -155,7 +155,7 @@
                     <a class="nav-link {{ request()->routeIs('aplikasi.index') ? 'active fw-medium' : '' }}" href="{{ route('aplikasi.index') }}">Kelola Data Aplikasi</a>
                     <a class="nav-link {{ request()->routeIs('projects') ? 'active fw-medium' : '' }}" href="{{ route('projects') }}">Projects</a>
                     <a class="nav-link {{ request()->routeIs('aplikasi.create') ? 'active fw-medium' : '' }}" href="{{ route('aplikasi.create') }}">Tambah Data</a>
-                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active fw-medium' : '' }}" href="{{ route('admin.users.index') }}">Kelola Admin</a>
+                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active fw-medium' : '' }}" href="{{ route('admin.users.index') }}">Kelola User</a>
                     <a class="nav-link" href="{{ route('aplikasi.export-pdf') }}">Export PDF</a>
                 </div>
             </nav>
@@ -255,7 +255,7 @@
                 <a class="nav-link text-white" href="{{ route('aplikasi.index') }}">Kelola Data Aplikasi</a>
                 <a class="nav-link text-white" href="{{ route('projects') }}">Projects</a>
                 <a class="nav-link text-white" href="{{ route('aplikasi.create') }}">Tambah Data</a>
-                <a class="nav-link text-white" href="{{ route('admin.users.index') }}">Kelola Admin</a>
+                <a class="nav-link text-white" href="{{ route('admin.users.index') }}">Kelola User</a>
                 <a class="nav-link text-white" href="{{ route('aplikasi.export-pdf') }}">Export PDF</a>
             </nav>
         </div>
